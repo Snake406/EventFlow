@@ -1,0 +1,81 @@
+﻿@model IEnumerable<Common.Models.Event>
+
+@{
+    ViewData["Title"] = "Events";
+}
+
+<h1>Events</h1>
+
+<p>View and manage existing events.</p>
+
+<a asp-action="Create" class="btn btn-primary mb-3">
+    Create Event
+</a>
+
+<a asp-action="Documents" class="btn btn-secondary mb-3">
+    Generate Documents
+</a>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>Image</th>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Venue</th>
+            <th>Category</th>
+            <th>Ticket Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var eventItem in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(eventItem.ImagePath))
+                    {
+                        <img src="@eventItem.ImagePath"
+                             alt="@eventItem.Title"
+                             style="width: 120px; height: 80px;
+                            object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <span>No image</span>
+                    }
+                </td>
+                <td>@eventItem.Title</td>
+
+                <td>
+                    @eventItem.Date.ToString("dd MMMM yyyy")
+                </td>
+
+                <td>@eventItem.Venue</td>
+
+                <td>@eventItem.Category</td>
+
+                <td>€@eventItem.TicketPrice.ToString("F2")</td>
+
+                <td>
+                    <a asp-action="AddSession"
+                       asp-route-eventId="@eventItem.Id"
+                       class="btn btn-success btn-sm">
+                        Add Session
+                    </a>
+
+                    <a asp-action="Sessions"
+                       asp-route-eventId="@eventItem.Id"
+                       class="btn btn-info btn-sm">
+                        View Sessions
+                    </a>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>

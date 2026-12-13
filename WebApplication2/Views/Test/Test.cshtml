@@ -1,0 +1,82 @@
+﻿@model IEnumerable<Common.Models.Event>
+
+@{
+    ViewData["Title"] = "Generate Event Documents";
+}
+
+<h1>Generate Event Documents</h1>
+
+<p>Select an event and the document you wish to download.</p>
+
+<form asp-controller="Events"
+      asp-action="GenerateDocument"
+      method="get">
+
+    <!-- Event Selection -->
+    <div class="mb-3">
+        <label for="eventId" class="form-label">
+            Select Event
+        </label>
+
+        <select name="eventId"
+                id="eventId"
+                class="form-select"
+                required>
+
+            <option value="">-- Select an Event --</option>
+
+            @foreach (var eventItem in Model)
+            {
+                <option value="@eventItem.Id">
+                    @eventItem.Title
+                    - @eventItem.Date.ToString("dd MMMM yyyy")
+                </option>
+            }
+
+        </select>
+    </div>
+
+    <!-- Document Type Selection -->
+    <div class="mb-3">
+        <label for="documentType" class="form-label">
+            Document Type
+        </label>
+
+        <select name="documentType"
+                id="documentType"
+                class="form-select"
+                onchange="toggleLayout()"
+                required>
+
+            <option value="poster">Event Poster</option>
+
+            <option value="programme">Event Programme</option>
+
+        </select>
+    </div>
+
+    <!-- Poster Layout Selection -->
+    <div class="mb-3" id="layoutContainer">
+
+        <label for="layout" class="form-label">
+            Poster Layout
+        </label>
+
+        <select name="layout"
+                id="layout"
+                class="form-select"
+                required>
+
+            <option value="">-- Select a Layout --</option>
+            <option value="professional">Professional</option>
+            <option value="minimal">Minimal</option>
+            <option value="conference">Conference</option>
+
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Generate and Download PDF
+    </button>
+
+</form>

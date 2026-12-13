@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Common.Models.Session>
+
+@{
+    ViewData["Title"] = "Sessions";
+}
+
+<h1>Sessions</h1>
+
+<h4>@ViewBag.EventTitle</h4>
+
+<a asp-action="AddSession"
+   asp-route-eventId="@ViewBag.EventId"
+   class="btn btn-success mb-3">
+    Add Session
+</a>
+
+<a asp-action="Index"
+   class="btn btn-secondary mb-3">
+    Back to Events
+</a>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Speaker</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Room</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var session in Model)
+        {
+            <tr>
+                <td>@session.Title</td>
+
+                <td>@session.Speaker</td>
+
+                <td>
+                    @session.StartTime.ToString("dd/MM/yyyy HH:mm")
+                </td>
+
+                <td>
+                    @session.EndTime.ToString("dd/MM/yyyy HH:mm")
+                </td>
+
+                <td>@session.Room</td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+@if (!Model.Any())
+{
+    <p>No sessions have been added to this event yet.</p>
+}

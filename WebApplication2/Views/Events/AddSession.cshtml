@@ -1,0 +1,75 @@
+﻿@model Common.Models.Session
+
+@{
+    ViewData["Title"] = "Add Session";
+}
+
+<h1>Add Session</h1>
+
+<h4>Event: @Model.Event.Title</h4>
+
+<form asp-controller="Events"
+      asp-action="AddSession"
+      method="post">
+
+    <div asp-validation-summary="All"
+         class="text-danger">
+    </div>
+
+    <input asp-for="EventId" type="hidden" />
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+
+        <input asp-for="Title"
+               class="form-control"
+               required />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Speaker" class="form-label"></label>
+
+        <input asp-for="Speaker"
+               class="form-control"
+               required />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="StartTime" class="form-label">
+            Start Time
+        </label>
+
+        <input asp-for="StartTime"
+               type="datetime-local"
+               class="form-control"
+               required />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="EndTime" class="form-label">
+            End Time
+        </label>
+
+        <input asp-for="EndTime"
+               type="datetime-local"
+               class="form-control"
+               required />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Room" class="form-label"></label>
+
+        <input asp-for="Room"
+               class="form-control"
+               required />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Add Session
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>

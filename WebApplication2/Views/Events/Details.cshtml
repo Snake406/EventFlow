@@ -1,0 +1,36 @@
+﻿<h3>Generate Event Document</h3>
+
+<form asp-controller="Events"
+      asp-action="GenerateDocument"
+      method="get">
+
+    <input type="hidden" name="eventId" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label class="form-label">Document Type</label>
+
+        <select name="documentType" class="form-select">
+            <option value="poster">Event Poster</option>
+            <option value="programme">Event Programme</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Poster Layout</label>
+
+        <select name="layout" class="form-select">
+            <option value="professional">Professional</option>
+            <option value="minimal">Minimal</option>
+            <option value="conference">Conference</option>
+        </select>
+
+        <small class="text-muted">
+            Layout is only applicable to event posters.
+        </small>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Generate and Download PDF
+    </button>
+
+</form>
